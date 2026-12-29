@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReFind Collective | Platform Jual Beli Barang Bekas Terpercaya</title>
+    <meta name="description"
+        content="ReFind Collective adalah platform jual beli barang bekas & second hand terpercaya di Indonesia. Temukan barang berkualitas dengan harga terbaik, atau jual barangmu dengan mudah.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Custom Tailwind Configuration & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div
+                        class="w-8 h-8 md:w-10 md:h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white font-bold text-sm md:text-xl shadow-lg shadow-brand-500/30">
+                        RC
+                    </div>
+                    <span
+                        class="nav-brand font-bold text-lg md:text-xl tracking-tight text-white transition-colors duration-300">ReFind<span
+                            class="text-brand-400">Collective</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#beranda" data-section="beranda"
+                        class="nav-link px-3 py-2 rounded-lg text-white/90 hover:text-white font-medium transition-all duration-200 relative">Beranda</a>
+                    <a href="#tentang" data-section="tentang"
+                        class="nav-link px-3 py-2 rounded-lg text-white/90 hover:text-white font-medium transition-all duration-200 relative">Tentang
+                        Kami</a>
+                    <a href="#tim-kami" data-section="tim-kami"
+                        class="nav-link px-3 py-2 rounded-lg text-white/90 hover:text-white font-medium transition-all duration-200 relative">Tim
+                        Kami</a>
+                    <a href="#layanan" data-section="layanan"
+                        class="nav-link px-3 py-2 rounded-lg text-white/90 hover:text-white font-medium transition-all duration-200 relative">Layanan</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="relative w-10 h-10 flex items-center justify-center text-white hover:text-brand-400 focus:outline-none rounded-lg transition-all"
+                        aria-label="Toggle menu">
+                        <span class="hamburger-line top-line"></span>
+                        <span class="hamburger-line mid-line"></span>
+                        <span class="hamburger-line bot-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="mobile-menu-container md:hidden bg-white/95 backdrop-blur-lg border-t border-slate-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-3 pb-5 space-y-1">
+                <a href="#beranda" data-section="beranda"
+                    class="mobile-nav-link flex items-center gap-3 px-4 py-3 text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <i class="fas fa-home text-sm w-5 text-center text-slate-400"></i> Beranda</a>
+                <a href="#tentang" data-section="tentang"
+                    class="mobile-nav-link flex items-center gap-3 px-4 py-3 text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <i class="fas fa-info-circle text-sm w-5 text-center text-slate-400"></i> Tentang Kami</a>
+                <a href="#tim-kami" data-section="tim-kami"
+                    class="mobile-nav-link flex items-center gap-3 px-4 py-3 text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <i class="fas fa-users text-sm w-5 text-center text-slate-400"></i> Tim Kami</a>
+                <a href="#layanan" data-section="layanan"
+                    class="mobile-nav-link flex items-center gap-3 px-4 py-3 text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-all">
+                    <i class="fas fa-th-large text-sm w-5 text-center text-slate-400"></i> Layanan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-20 pb-32 lg:pt-48 lg:pb-64 overflow-hidden hero-bg">
+        <div class="absolute inset-0 bg-slate-900/70"></div> <!-- Dark Overlay -->
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-brand-500/20 text-brand-300 font-semibold text-sm text-white mb-6 border border-brand-500/30 backdrop-blur-sm">
+                ♻️ Platform Barang Bekas di Indonesia
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white tracking-tight mb-8 leading-tight">
+                Temukan Barang Impian, <br class="hidden md:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-300">Harga Second,
+                    Kualitas Utama</span>
+            </h1>
+            <p class="mt-4 max-w-2xl text-lg md:text-xl text-slate-300 mx-auto mb-10 leading-relaxed">
+                ReFind Collective adalah rumah bagi ribuan barang bekas berkualitas. Beli dengan aman, jual dengan
+                mudah bersama komunitas yang peduli lingkungan dan dompet.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="showComingSoon()"
+                    class="bg-brand-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-500/40 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                    Jelajahi Produk
+                </button>
+                <a href="#tentang"
+                    class="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all duration-300">
+                    Tentang Kami
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div>
+                    <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-2">Tentang Kami</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
+                        Platform Jual Beli Barang Bekas yang Aman & Terpercaya
+                    </h3>
+                    <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+                        Didirikan sejak 2026, <strong>ReFind Collective</strong> hadir dengan misi sederhana: memberikan
+                        barang bekas baru kehidupan kedua. Kami percaya setiap barang masih punya nilai dan kami
+                        menjembatani penjual dan pembeli dalam satu ekosistem yang aman, nyaman, dan terpercaya.
+                    </p>
+                    <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+                        Dari elektronik, fashion, furnitur, hingga koleksi langka, ribuan produk second hand menanti
+                        kamu. Setiap transaksi dilindungi sistem escrow kami sehingga kamu bisa belanja dengan tenang.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div
+                            class="flex items-center gap-2 bg-brand-50 text-brand-700 px-4 py-2 rounded-full text-sm font-semibold">
+                            <i class="fas fa-shield-alt"></i> Transaksi Aman
+                        </div>
+                        <div
+                            class="flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
+                            <i class="fas fa-leaf"></i> Ramah Lingkungan
+                        </div>
+                        <div
+                            class="flex items-center gap-2 bg-orange-50 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">
+                            <i class="fas fa-tags"></i> Harga Terbaik
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Content -->
+                <div class="relative">
+                    <!-- Decor element -->
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-r from-brand-100 to-emerald-50 rounded-[2.5rem] transform rotate-3 scale-105 -z-10">
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Jual Beli Barang Bekas di ReFind Collective"
+                        class="rounded-[2rem] shadow-2xl w-full object-cover h-[500px]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tim Kami Section -->
+    <section id="tim-kami" class="py-28 team-section-bg relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-green-200/30 blur-3xl pointer-events-none">
+        </div>
+        <div
+            class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-emerald-200/30 blur-3xl pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span
+                    class="inline-block py-1 px-4 rounded-full bg-brand-100 text-brand-600 font-semibold text-sm mb-4 border border-brand-200">Tim
+                    Kami</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-5 leading-tight">
+                    Orang-Orang di Balik <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500">ReFind
+                        Collective</span>
+                </h2>
+                <p class="text-slate-500 text-lg leading-relaxed">
+                    Kami adalah tim kecil yang bersemangat besar dan berdedikasi membangun ekosistem jual beli barang
+                    bekas yang aman, mudah, dan menyenangkan untuk semua orang.
+                </p>
+            </div>
+
+            <!-- Team Grid: Row 1 (3 cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Team Member 1: CEO & Co-Founder -->
+                <div
+                    class="team-card group relative bg-white rounded-[2rem] shadow-lg border border-slate-100 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-brand-200/60 hover:-translate-y-3">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-500 to-emerald-500"></div>
+                    <div class="p-8 pt-10 flex flex-col items-center text-center">
+                        <div class="relative mb-6">
+                            <div class="w-40 h-40 rounded-full ring-4 ring-white shadow-xl overflow-hidden">
+                                <img src="image/caca.jpeg" alt="Marcha Putri"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                            </div>
+                            <span
+                                class="absolute -bottom-2 -right-1 w-8 h-8 bg-green-400 rounded-full border-2 border-white team-status-dot"></span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Marcha Putri Ramadhanti</h3>
+                        <p class="text-brand-600 font-semibold text-sm mb-4 tracking-wide uppercase">CEO & Co-Founder
+                        </p>
+                        <p class="text-slate-400 text-xs mb-4">Lead Project & Frontend Developer</p>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Memimpin tim, menentukan desain
+                            antarmuka, mengembangkan landing page dan katalog, serta memastikan responsivitas.</p>
+                        <div class="flex items-center justify-center gap-3 mt-auto">
+                            <a href="https://www.instagram.com/mrchprime_/" class="team-social-btn"
+                                aria-label="Instagram Marcha"><i class="fab fa-instagram"></i></a>
+                            <a href="https://github.com/Dhanz25" class="team-social-btn" aria-label="GitHub Marcha"><i
+                                    class="fab fa-github"></i></a>
+                            <a href="" class="team-social-btn" aria-label="Email Marcha"><i
+                                    class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2: CTO -->
+                <div
+                    class="team-card group relative bg-white rounded-[2rem] shadow-lg border border-slate-100 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-indigo-200/60 hover:-translate-y-3">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+                    <div class="p-8 pt-10 flex flex-col items-center text-center">
+                        <div class="relative mb-6">
+                            <div class="w-40 h-40 rounded-full ring-4 ring-white shadow-xl overflow-hidden">
+                                <img src="image/faizz.JPG" alt="Faiz"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                            </div>
+                            <span
+                                class="absolute -bottom-2 -right-1 w-8 h-8 bg-green-400 rounded-full border-2 border-white team-status-dot"></span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Faizurrohim Ramadhani</h3>
+                        <p class="text-emerald-600 font-semibold text-sm mb-4 tracking-wide uppercase">Chief Technology
+                            Officer</p>
+                        <p class="text-slate-400 text-xs mb-4">Lead Backend Developer & System Architect</p>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Merancang arsitektur sistem, API,
+                            keamanan autentikasi, dan integrasi backend dengan frontend.</p>
+                        <div class="flex items-center justify-center gap-3 mt-auto">
+                            <a href="https://www.instagram.com/faizr.rmdhni/" class="team-social-btn"
+                                aria-label="Instagram Faiz"><i class="fab fa-instagram"></i></a>
+                            <a href="https://github.com/Dhanz25" class="team-social-btn" aria-label="GitHub Faiz"><i
+                                    class="fab fa-github"></i></a>
+                            <a href="mailto:[faizurrohimramadhani@gmail.com]" class="team-social-btn"
+                                aria-label="Email Faiz"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3: Frontend Developer & UX Tester -->
+                <div
+                    class="team-card group relative bg-white rounded-[2rem] shadow-lg border border-slate-100 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-teal-200/60 hover:-translate-y-3">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-teal-500 to-green-600"></div>
+                    <div class="p-8 pt-10 flex flex-col items-center text-center">
+                        <div class="relative mb-6">
+                            <div class="w-40 h-40 rounded-full ring-4 ring-white shadow-xl overflow-hidden">
+                                <img src="image/stela.jpeg" alt="Stella"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                            </div>
+                            <span
+                                class="absolute -bottom-2 -right-1 w-8 h-8 bg-green-400 rounded-full border-2 border-white team-status-dot"></span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Stella Putriseptiyani</h3>
+                        <p class="text-teal-600 font-semibold text-sm mb-4 tracking-wide uppercase">Chief Operating
+                            Officer
+                        </p>
+                        <p class="text-slate-400 text-xs mb-4">Frontend Developer & UX Tester</p>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Mengembangkan halaman interaktif, menguji
+                            navigasi dan formulir, serta membantu halaman profil dan syarat ketentuan.</p>
+                        <div class="flex items-center justify-center gap-3 mt-auto">
+                            <a href="https://www.instagram.com/archive_stella/" class="team-social-btn"
+                                aria-label="Instagram Stella"><i class="fab fa-instagram"></i></a>
+                            <a href="https://github.com/stella-putri" class="team-social-btn"
+                                aria-label="GitHub Stella"><i class="fab fa-github"></i></a>
+                            <a href="#" class="team-social-btn" aria-label="Email Stella"><i
+                                    class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Team Grid: Row 2 (2 cards centered) -->
+            <div class="flex flex-col sm:flex-row justify-center gap-8 mt-8">
+
+                <!-- Team Member 4: Chief Information Officer -->
+                <div
+                    class="team-card group relative bg-white rounded-[2rem] shadow-lg border border-slate-100 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-pink-200/60 hover:-translate-y-3 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.333rem)]">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-400 to-fuchsia-500"></div>
+                    <div class="p-8 pt-10 flex flex-col items-center text-center">
+                        <div class="relative mb-6">
+                            <div class="w-40 h-40 rounded-full ring-4 ring-white shadow-xl overflow-hidden">
+                                <img src="image/juwita.jpeg" alt="Juwita"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                            </div>
+                            <span
+                                class="absolute -bottom-2 -right-1 w-8 h-8 bg-green-400 rounded-full border-2 border-white team-status-dot"></span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Juwita Septiani</h3>
+                        <p class="text-pink-500 font-semibold text-sm mb-4 tracking-wide uppercase">Chief Information
+                            Officer</p>
+                        <p class="text-slate-400 text-xs mb-4">Database Administrator</p>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Merancang tabel dan relasi database,
+                            mengoptimalkan query, serta menyiapkan data awal untuk pengujian.</p>
+                        <div class="flex items-center justify-center gap-3 mt-auto">
+                            <a href="https://www.instagram.com/jjwtt_a/" class="team-social-btn"
+                                aria-label="Instagram Juwita"><i class="fab fa-instagram"></i></a>
+                            <a href="" class="team-social-btn" aria-label="GitHub Juwita"><i
+                                    class="fab fa-github"></i></a>
+                            <a href="#" class="team-social-btn" aria-label="Email Juwita"><i
+                                    class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 5: Chief Content / Marketing Officer -->
+                <div
+                    class="team-card group relative bg-white rounded-[2rem] shadow-lg border border-slate-100 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-orange-200/60 hover:-translate-y-3 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.333rem)]">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-400 to-red-500"></div>
+                    <div class="p-8 pt-10 flex flex-col items-center text-center">
+                        <div class="relative mb-6">
+                            <div class="w-40 h-40 rounded-full ring-4 ring-white shadow-xl overflow-hidden">
+                                <img src="image/syifa.jpeg" alt="Fadila"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                            </div>
+                            <span
+                                class="absolute -bottom-2 -right-1 w-8 h-8 bg-green-400 rounded-full border-2 border-white team-status-dot"></span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Fadila Nur Syifa</h3>
+                        <p class="text-orange-500 font-semibold text-sm mb-4 tracking-wide uppercase">Chief Content /
+                            Marketing Officer</p>
+                        <p class="text-slate-400 text-xs mb-4">Data & Content Strategist</p>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Mengelola data katalog, aset visual,
+                            copywriting profil perusahaan, panduan transaksi aman, dan FAQ.</p>
+                        <div class="flex items-center justify-center gap-3 mt-auto">
+                            <a href="https://www.instagram.com/nrsyfa_18/" class="team-social-btn"
+                                aria-label="Instagram Syifa"><i class="fab fa-instagram"></i></a>
+                            <a href="" class="team-social-btn" aria-label="GitHub Syifa"><i
+                                    class="fab fa-github"></i></a>
+                            <a href="#" class="team-social-btn" aria-label="Email Syifa"><i
+                                    class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Section -->
+    <section id="layanan" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-2">Kategori Produk</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Temukan Apa yang Kamu Butuhkan</h3>
+                <p class="text-slate-600 text-lg">Ribuan produk bekas berkualitas dari berbagai kategori siap
+                    mengisi hidupmu dengan harga yang jauh lebih ramah di kantong.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kategori 1: Elektronik -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div
+                        class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-mobile-screen-button"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Elektronik & Gadget</h4>
+                    <p class="text-slate-600 leading-relaxed">Smartphone, laptop, kamera, hingga aksesori elektronik
+                        bekas kondisi mulus dengan garansi kejujuran deskripsi dari penjual terverifikasi.</p>
+                </div>
+
+                <!-- Kategori 2: Fashion -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div
+                        class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-shirt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Fashion & Pakaian</h4>
+                    <p class="text-slate-600 leading-relaxed">Thrift fashion terbaik: baju, sepatu, tas branded, dan
+                        aksesori second hand pilihan yang masih layak pakai dan stylish.</p>
+                </div>
+
+                <!-- Kategori 3: Furnitur -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div
+                        class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Furnitur & Perabot</h4>
+                    <p class="text-slate-600 leading-relaxed">Kursi, meja, lemari, hingga dekorasi rumah bekas yang
+                        masih kokoh dan estetik untuk mempercantik hunian kamu.</p>
+                </div>
+
+                <!-- Kategori 4: Buku & Hobi -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div
+                        class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Buku & Hobi</h4>
+                    <p class="text-slate-600 leading-relaxed">Buku bekas, koleksi action figure, alat musik, peralatan
+                        olahraga, dan perlengkapan hobi lain dengan harga hemat.</p>
+                </div>
+
+                <!-- Kategori 5: Kendaraan & Spare Part -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div
+                        class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Kendaraan & Sparepart</h4>
+                    <p class="text-slate-600 leading-relaxed">Motor, sepeda, dan suku cadang bekas berkualitas dari
+                        penjual terpercaya. Lengkap dengan dokumen dan riwayat kendaraan.</p>
+                </div>
+
+                <!-- Kategori 6: Barang Antik & Koleksi -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-brand-100/50 transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div
+                        class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 text-2xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Antik & Koleksi Langka</h4>
+                    <p class="text-slate-600 leading-relaxed">Barang antik, vintage, koleksi perangko, koin, dan item
+                        langka lainnya yang dicari para kolektor sejati di seluruh Indonesia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
+
+                <!-- Brand + Social -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div
+                            class="w-9 h-9 bg-brand-500 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow-lg">
+                            RC</div>
+                        <span class="font-bold text-xl tracking-tight text-white">ReFind<span
+                                class="text-brand-400">Collective</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-xs mb-6">Platform jual beli barang bekas
+                        terpercaya di Indonesia. Satu platform, ribuan barang berkualitas, harga terjangkau dan masa
+                        depan yang lebih hijau. ♻️</p>
+                    <div class="flex space-x-3">
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-all text-sm"><i
+                                class="fab fa-instagram"></i></a>
+                        <!-- <a href="#"
+                            class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-all text-sm"><i
+                                class="fab fa-tiktok"></i></a> -->
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-all text-sm"><i
+                                class="fab fa-whatsapp"></i></a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-all text-sm"><i
+                                class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-5 text-sm uppercase tracking-wider">Tautan Cepat</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#beranda"
+                                class="text-slate-400 hover:text-brand-400 transition-colors text-sm">Beranda</a></li>
+                        <li><a href="#tentang"
+                                class="text-slate-400 hover:text-brand-400 transition-colors text-sm">Tentang Kami</a>
+                        </li>
+                        <li><a href="#tim-kami"
+                                class="text-slate-400 hover:text-brand-400 transition-colors text-sm">Tim Kami</a></li>
+                        <li><a href="#layanan"
+                                class="text-slate-400 hover:text-brand-400 transition-colors text-sm">Kategori
+                                Produk</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">&copy; 2026 ReFind Collective.</p>
+                <!-- <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors">Kebijakan Privasi</a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors">Syarat &amp; Ketentuan</a>
+                </div> -->
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Coming Soon Popup -->
+    <div id="comingSoonModal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-10 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300"
+            id="comingSoonBox">
+            <div
+                class="w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center text-brand-500 text-4xl mx-auto mb-6">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 text-center mb-3">See You Soon! 🚀</h3>
+            <p class="text-slate-500 text-center mb-8 leading-relaxed">Halaman produk sedang dalam pengembangan. Kami
+                sedang menyiapkan pengalaman belanja terbaik untukmu!</p>
+            <button onclick="closeComingSoon()"
+                class="w-full bg-brand-600 text-white font-semibold py-3.5 rounded-xl hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-500/30 transition-all">
+                Oke, Ditunggu! 🎉
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Navbar scroll effect (solid bg on scroll)
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
+
+        // Mobile Menu Toggle (animated)
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            btn.classList.toggle('menu-open', menuOpen);
+            menu.classList.toggle('menu-visible', menuOpen);
+            document.body.style.overflow = menuOpen ? 'hidden' : '';
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                btn.classList.remove('menu-open');
+                menu.classList.remove('menu-visible');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Coming Soon Popup (Jelajahi Produk)
+        const csModal = document.getElementById('comingSoonModal');
+        const csBox = document.getElementById('comingSoonBox');
+
+        function showComingSoon() {
+            csModal.classList.remove('hidden');
+            csModal.classList.add('flex');
+            setTimeout(() => {
+                csModal.classList.remove('opacity-0');
+                csBox.classList.remove('scale-95');
+                csBox.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeComingSoon() {
+            csModal.classList.add('opacity-0');
+            csBox.classList.remove('scale-100');
+            csBox.classList.add('scale-95');
+            setTimeout(() => {
+                csModal.classList.add('hidden');
+                csModal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Close popup on backdrop click
+        csModal.addEventListener('click', (e) => {
+            if (e.target === csModal) closeComingSoon();
+        });
+
+        // ========================
+        // Team Cards Scroll Reveal
+        // ========================
+        const teamCards = document.querySelectorAll('.team-card');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(teamCards).indexOf(entry.target);
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 120);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0, rootMargin: '0px 0px -50px 0px' });
+
+        teamCards.forEach(card => revealObserver.observe(card));
+
+        // Fallback: pastikan semua kartu terlihat setelah 1.5 detik
+        setTimeout(() => {
+            teamCards.forEach(card => card.classList.add('visible'));
+        }, 1500);
+
+        // ================================
+        // Active Nav Highlight on Scroll
+        // ================================
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navLinks = document.querySelectorAll('.nav-link[data-section]');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link[data-section]');
+
+        function setActiveNav(sectionId) {
+            // Desktop
+            navLinks.forEach(link => {
+                const isActive = link.dataset.section === sectionId;
+                link.classList.toggle('nav-link--active', isActive);
+            });
+            // Mobile
+            mobileNavLinks.forEach(link => {
+                const isActive = link.dataset.section === sectionId;
+                link.classList.toggle('mobile-nav-link--active', isActive);
+            });
+        }
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setActiveNav(entry.target.id);
+                }
+            });
+        }, {
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        });
+
+        sections.forEach(section => sectionObserver.observe(section));
+    </script>
+</body>
+
+</html>
